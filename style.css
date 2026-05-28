@@ -1,0 +1,343 @@
+/* ==========================================================================
+   DISTRIROUTE - ESTILOS ESPECIALES DE ALTA FIDELIDAD
+   ========================================================================== */
+
+/* 1. ANIMACIONES CORE */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.store-card-item {
+    animation: slideInUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.timeline-step-card {
+    animation: slideInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Animación del cargador double-bounce */
+.spinner-container {
+    width: 50px;
+    height: 50px;
+    position: relative;
+}
+
+.double-bounce1, .double-bounce2 {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background-color: #6366f1;
+    opacity: 0.6;
+    position: absolute;
+    top: 0;
+    left: 0;
+    animation: sk-bounce 2.0s infinite ease-in-out;
+}
+
+.double-bounce2 {
+    background-color: #0ea5e9;
+    animation-delay: -1.0s;
+}
+
+@keyframes sk-bounce {
+    0%, 100% { 
+        transform: scale(0.0);
+    } 50% { 
+        transform: scale(1.0);
+    }
+}
+
+/* 2. LEAFLET MAP - AJUSTES GENERALES */
+#map {
+    width: 100%;
+    height: 100%;
+}
+
+.leaflet-container {
+    font-family: 'Outfit', sans-serif !important;
+}
+
+/* 3. MARCADORES HTML PERSONALIZADOS PARA LEAFLET */
+.custom-marker-div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.radar-marker {
+    width: 24px;
+    height: 24px;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    position: relative;
+    border: 2px solid white;
+    transition: transform 0.15s ease;
+}
+
+.radar-marker:hover {
+    transform: scale(1.2);
+}
+
+.radar-marker.depot {
+    background-color: #0ea5e9;
+    box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.3);
+}
+
+.radar-marker.success {
+    background-color: #10b981;
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.3);
+}
+
+.radar-marker.warning {
+    background-color: #f59e0b;
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.3);
+    animation: pulseMarkerWarning 1.5s infinite;
+}
+
+@keyframes pulseMarkerWarning {
+    0% {
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.6);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(245, 158, 11, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+    }
+}
+
+.radar-marker.draft {
+    background-color: #64748b;
+    box-shadow: 0 0 0 4px rgba(100, 116, 139, 0.25);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.15s ease;
+}
+
+.radar-marker.draft:hover {
+    background-color: #6366f1;
+    box-shadow: 0 0 0 6px rgba(99, 102, 241, 0.4);
+    border-color: #ffffff;
+    transform: scale(1.2);
+}
+
+/* Polilínea de recorrido optimizada con animación de flujo por calles */
+.route-polyline-animated {
+    stroke-dasharray: 15, 10;
+    animation: polylineFlow 25s linear infinite;
+}
+
+@keyframes polylineFlow {
+    to {
+        stroke-dashoffset: -1000;
+    }
+}
+
+/* 4. LEAFLET CONTROLS ADAPTATION (Light/Dark themes) */
+.leaflet-control-zoom {
+    border: 1px solid rgba(255, 255, 255, 0.07) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+    border-radius: 12px !important;
+    overflow: hidden;
+}
+
+.light-theme .leaflet-control-zoom {
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+}
+
+.leaflet-control-zoom-in, .leaflet-control-zoom-out {
+    background-color: #0d1426 !important;
+    color: #f8fafc !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+    transition: all 0.15s ease;
+}
+
+.light-theme .leaflet-control-zoom-in, .light-theme .leaflet-control-zoom-out {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+.leaflet-control-zoom-in:hover, .leaflet-control-zoom-out:hover {
+    background-color: #6366f1 !important;
+    color: white !important;
+}
+
+.leaflet-bar a.leaflet-disabled {
+    background-color: rgba(22, 32, 59, 0.7) !important;
+    color: #64748b !important;
+}
+
+.light-theme .leaflet-bar a.leaflet-disabled {
+    background-color: #f8fafc !important;
+    color: #64748b !important;
+}
+
+.leaflet-attribution-control {
+    background: #0d1426 !important;
+    color: #64748b !important;
+    border-left: 1px solid rgba(255, 255, 255, 0.07) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.07) !important;
+    font-size: 9px !important;
+}
+
+.light-theme .leaflet-attribution-control {
+    background: #ffffff !important;
+    border-left: 1px solid rgba(0, 0, 0, 0.08) !important;
+    border-top: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+/* 5. POPUPS DE LEAFLET ADAPTADOS AL SISTEMA DE DISEÑO */
+.leaflet-popup-content-wrapper {
+    background-color: #0d1426 !important;
+    color: #f8fafc !important;
+    border: 1px solid rgba(255, 255, 255, 0.07) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3) !important;
+    padding: 6px !important;
+}
+
+.light-theme .leaflet-popup-content-wrapper {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1) !important;
+}
+
+.leaflet-popup-tip {
+    background-color: #0d1426 !important;
+    border: 1px solid rgba(255, 255, 255, 0.07) !important;
+}
+
+.light-theme .leaflet-popup-tip {
+    background-color: #ffffff !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+.leaflet-popup-content {
+    margin: 8px 12px !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+}
+
+.leaflet-popup-content h4 {
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: #6366f1;
+}
+
+.light-theme .leaflet-popup-content h4 {
+    color: #4f46e5;
+}
+
+.leaflet-popup-content p {
+    margin: 2px 0 !important;
+    color: #cbd5e1;
+}
+
+.light-theme .leaflet-popup-content p {
+    color: #334155;
+}
+
+.leaflet-popup-close-button {
+    color: #64748b !important;
+    font-size: 16px !important;
+    padding: 6px !important;
+    transition: color 0.15s ease;
+}
+
+.leaflet-popup-close-button:hover {
+    color: #f43f5e !important;
+}
+
+/* 6. SISTEMA DE NOTIFICACIONES TOAST (Flotantes) */
+.toast-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 350px;
+    width: 100%;
+}
+
+.toast-message {
+    background-color: #0d1426;
+    border: 1.5px solid rgba(255, 255, 255, 0.07);
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    animation: toastSlideIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    transition: all 0.15s ease;
+}
+
+.light-theme .toast-message {
+    background-color: #ffffff;
+    border: 1.5px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.toast-message.success {
+    border-color: #10b981;
+}
+.toast-message.success .toast-icon { color: #10b981; }
+
+.toast-message.info {
+    border-color: #0ea5e9;
+}
+.toast-message.info .toast-icon { color: #0ea5e9; }
+
+.toast-message.warning {
+    border-color: #f59e0b;
+}
+.toast-message.warning .toast-icon { color: #f59e0b; }
+
+.toast-icon {
+    font-size: 20px;
+}
+
+.toast-text {
+    font-size: 13px;
+    font-weight: 500;
+    color: #f8fafc;
+    line-height: 1.3;
+}
+
+.light-theme .toast-text {
+    color: #0f172a;
+}
+
+@keyframes toastSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.toast-message.fade-out {
+    opacity: 0;
+    transform: translateY(-20px);
+}
